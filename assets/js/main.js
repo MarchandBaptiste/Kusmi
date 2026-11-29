@@ -11,6 +11,7 @@ async function loadInclude(id, path) {
   }
   el.innerHTML = await res.text();
 }
+init3DScene();
 
 await Promise.all([
   loadInclude("header-include", "../assets/includes/header.html"),
@@ -19,5 +20,4 @@ await Promise.all([
 
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Site prêt");
-  init3DScene();
 });

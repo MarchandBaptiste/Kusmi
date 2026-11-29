@@ -278,6 +278,9 @@ body.basic .l-header {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+.header__3D {
+  height: 400px;
+}
 .header__scroll {
   font-size: 0.7rem;
   text-align: center;

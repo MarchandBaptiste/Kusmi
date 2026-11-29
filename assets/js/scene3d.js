@@ -12,20 +12,21 @@ export function init3DScene() {
     console.warn("Conteneur #three-container introuvable");
     return;
   }
-  const width = container3D.clientWidth || 400;
-  const height = container3D.clientHeight || 300;
+  const width = container3D.clientWidth || 150;
+  const height = container3D.clientHeight || 400;
   renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(width, height);
   container3D.appendChild(renderer.domElement);
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-  camera.position.z = 3;
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+  camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+  camera.position.z = 1.3;
+  camera.position.y = 0.5;
+  const ambientLight = new THREE.AmbientLight(0xffffff, 2.5);
   scene.add(ambientLight);
 
-  const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-  directionalLight.position.set(10, 10, 20);
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
+  directionalLight.position.set(40, 20, 10);
   scene.add(directionalLight);
 }
 
@@ -45,8 +46,18 @@ export function chargerModeleGLB(chemin) {
     chemin,
     (gltf) => {
       currentModel = gltf.scene;
+      currentModel.rotation.set(
+        THREE.MathUtils.degToRad(5), // X
+        THREE.MathUtils.degToRad(93), // Y
+        THREE.MathUtils.degToRad(-4), // Z
+      );
+      const box = new THREE.Box3().setFromObject(currentModel);
+      const size = box.getSize(new THREE.Vector3());
+      console.log(size);
+      currentModel.scale.setScalar(6); //taille
       scene.add(currentModel);
       console.log("Modèle 3D chargé :", chemin);
+      renderer.render(scene, camera);
     },
     (xhr) => {
       console.log(
