@@ -1,5 +1,7 @@
 import * as THREE from "https://esm.sh/three@0.160.0";
 import { GLTFLoader } from "https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+//Pour le métal
+import { RoomEnvironment } from "https://esm.sh/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
 
 let scene = null;
 let camera = null;
@@ -22,6 +24,9 @@ export function init3DScene() {
   camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
   camera.position.z = 1.3;
   camera.position.y = 0.5;
+  //Pour le métal
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const ambientLight = new THREE.AmbientLight(0xffffff, 2.5);
   scene.add(ambientLight);
 
