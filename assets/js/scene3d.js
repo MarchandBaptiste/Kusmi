@@ -8,6 +8,10 @@ let camera = null;
 let renderer = null;
 let currentModel = null;
 
+const Y_DEBUT = 0; // position de la canette en haut de page
+const Y_FIN = -0.50; // position de la canette en bas de page
+let progressionLissee = 0;
+
 export function init3DScene() {
   const container3D = document.getElementById("three-container");
   if (!container3D) {
@@ -33,6 +37,27 @@ export function init3DScene() {
   const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
   directionalLight.position.set(40, 20, 10);
   scene.add(directionalLight);
+
+  renderer.setAnimationLoop(animer);
+  window.addEventListener("resize", redimensionner);
+}
+
+function animer() {
+  if (currentModel) {
+    const max = document.body.scrollHeight - window.innerHeight;
+    const progression = max > 0 ? window.scrollY / max : 0;
+    progressionLissee += (progression - progressionLissee) * 0.1;
+    currentModel.position.y = THREE.MathUtils.lerp(Y_DEBUT, Y_FIN, progressionLissee);
+  }
+  renderer.render(scene, camera);
+}
+
+function redimensionner() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  renderer.setSize(width, height);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
 }
 
 export function chargerModeleGLB(chemin) {
