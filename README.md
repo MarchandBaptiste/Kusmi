@@ -27,8 +27,10 @@ La maquette du projet est disponible en ligne :
 * Interface utilisateur vitrine responsive (HTML/SCSS).
 * Scène 3D avec Three.js permettant d'observer la canette.
 
-
-
 **À venir :**
 
 * Animations de transition dynamiques entre les différentes saveurs de la gamme.
+
+### Util
+```bash
+sass -w ./assets/style/sass/main.scss:./assets/style/css/main.css
