@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Flexas";
-  src: url("/assets/fonts/flexas.woff") format("woff2"), url("/assets/fonts/flexas.woff2") format("woff");
+  src: url("../../fonts/flexas.woff2") format("woff2"), url("../../fonts/flexas.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -278,8 +278,9 @@ body.basic .l-header {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.header__3D {
+.header__3d {
   height: 400px;
+  width: 100%;
 }
 .header__scroll {
   font-size: 0.7rem;

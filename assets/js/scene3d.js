@@ -7,13 +7,14 @@ let scene = null;
 let camera = null;
 let renderer = null;
 let currentModel = null;
+let container3D = null;
 
 const Y_DEBUT = 0; // position de la canette en haut de page
 const Y_FIN = -0.50; // position de la canette en bas de page
 let progressionLissee = 0;
 
 export function init3DScene() {
-  const container3D = document.getElementById("three-container");
+  container3D = document.getElementById("three-container");
   if (!container3D) {
     console.warn("Conteneur #three-container introuvable");
     return;
@@ -53,8 +54,9 @@ function animer() {
 }
 
 function redimensionner() {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+  if (!container3D || !renderer || !camera) return;
+  const width = container3D.clientWidth || 150;
+  const height = container3D.clientHeight || 400;
   renderer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();

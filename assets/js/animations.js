@@ -1,7 +1,11 @@
 import { chargerModeleGLB } from "./scene3d.js";
 
+const SITE_ROOT = new URL("../../", import.meta.url);
+const flavorURL = new URL("../data/flavors.json", import.meta.url).href;
+const resolveAssetUrl = (path) =>
+  new URL(path.replace(/^\.?\//, ""), SITE_ROOT).href;
+
 document.addEventListener("DOMContentLoaded", () => {
-  const flavorURL = "/assets/data/flavors.json";
   const body = document.querySelector("body");
   const container = document.getElementById("slider__container");
   const headerFlavor = document.getElementById("header__flavor");
@@ -73,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     flavor.images.forEach((imgSrc) => {
       const img = document.createElement("img");
-      img.src = imgSrc;
+      img.src = resolveAssetUrl(imgSrc);
       img.alt = flavor.flavor;
       img.classList.add("slider__img");
       img.loading = "lazy";
@@ -100,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderHeaderFlavor(flavorName);
     renderDescription(flavorName);
     if (flavorObj.modelPaths) {
-      chargerModeleGLB(flavorObj.modelPaths);
+      chargerModeleGLB(resolveAssetUrl(flavorObj.modelPaths));
     }
     return true;
   }
